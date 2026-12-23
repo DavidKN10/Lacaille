@@ -4,12 +4,22 @@ project(Lacaille LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+find_package(Crow CONFIG REQUIRED)
+find_package(NekoFunction CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+
 set(SOURCE_FILES
     "src/main.cpp"
 )
 
 add_executable(${PROJECT_NAME}
     ${SOURCE_FILES}
+)
+
+target_link_libraries(Lacaille PRIVATE
+    Crow::Crow
+    Neko::Function
+    nlohmann_json::nlohmann_json
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
