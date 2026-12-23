@@ -1,0 +1,15 @@
+# CMake
+build/
+install/
+out/
+CMakeUserPresets.json
+
+# project files
+.vs/
+.idea/
+.vscode/
+.user
+.suo
+
+# logs
+*.log

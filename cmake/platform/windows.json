@@ -1,0 +1,67 @@
+{
+  "version": 7,
+  "include": [
+    "../compiler/msvc.json",
+    "../config/binaryDir.json",
+    "../config/debug.json",
+    "../config/release.json",
+    "../config/vs2026.json",
+    "../config/vcpkg.json",
+    "../host/x64-windows.json",
+    "../target/x64-windows.json"
+  ],
+  "configurePresets": [
+  {
+      "name": "x64-windows-msvc-debug",
+      "inherits": [
+        "compiler-msvc",
+        "config-binaryDir",
+        "config-vcpkg",
+        "config-vs2026",
+        "config-vs2026-debug",
+        "host-x64-windows",
+        "target-x64-windows"
+      ]
+    },
+    {
+      "name": "x64-windows-msvc-release",
+      "inherits": [
+        "compiler-msvc",
+        "config-binaryDir",
+        "config-vcpkg",
+        "config-vs2026",
+        "config-vs2026-release",
+        "host-x64-windows",
+        "target-x64-windows"
+      ]
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-windows-msvc-debug",
+      "configurePreset": "x64-windows-msvc-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "x64-windows-msvc-release",
+      "configurePreset": "x64-windows-msvc-release",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "x64-windows-msvc-debug",
+      "configurePreset": "x64-windows-msvc-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "x64-windows-msvc-release",
+      "configurePreset": "x64-windows-msvc-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

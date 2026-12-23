@@ -1,0 +1,9 @@
+{
+  "name": "carina",
+  "version-string": "0.0.0",
+  "port-version": 1,
+  "description": "Tool that can track the time in a playing video for streaming purposes.",
+  "homepage": "https://github.com/DavidKN10/Carina",
+  "dependencies": [
+  ] 
+}
