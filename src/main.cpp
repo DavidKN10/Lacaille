@@ -1,14 +1,17 @@
-// standard library 
+// standard library
 #include <iostream>
 #include <print>
 
 // third party headers
 
 // Lacaille headers
-#include <server/server.hpp>
+#include <core/server.hpp>
+#include <network/ipAddress.hpp>
 
 int main() {
-    lacaille::Server server("0.0.0.0", 443);
+    std::string ip = getLocalIp();
+    std::println("Detected LAN IP: {}", ip);
+    lacaille::Server server(ip, 443);
     server.start();
 
     return 0;

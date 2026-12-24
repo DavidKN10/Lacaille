@@ -10,7 +10,8 @@ find_package(nlohmann_json CONFIG REQUIRED)
 
 set(SOURCE_FILES
     "src/main.cpp"
-    "src/server/server.cpp"
+    "src/core/server.cpp"
+    "src/network/ipAddress.cpp"
 )
 
 add_executable(${PROJECT_NAME}

@@ -1,4 +1,4 @@
-#include <server/server.hpp>
+#include <core/server.hpp>
 
 namespace lacaille {
 void Server::start() {
