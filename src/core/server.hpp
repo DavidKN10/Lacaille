@@ -24,9 +24,6 @@ private:
     crow::SimpleApp app_{};
 
 public:
-    Server() {
-    }
-
     Server(std::string addr, i16 port)
         : address_(addr),
           port_(port) {

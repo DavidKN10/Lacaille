@@ -11,7 +11,7 @@
 int main() {
     std::string ip = getLocalIp();
     std::println("Detected LAN IP: {}", ip);
-    lacaille::Server server(ip, 443);
+    lacaille::Server server(ip, 3000);
     server.start();
 
     return 0;
