@@ -21,6 +21,14 @@ void Server::start() {
         return crow::response(200, "File uploaded successfully.");
     });
 
+    CROW_ROUTE(app_, "/files")([]() { 
+        auto files = lacaille::getDirectory("storage");
+        auto jsonResponse = lacaille::getFilesAsJson(files);
+         
+        crow::response res(200, jsonResponse);
+        return res;
+    });
+
     app_.bindaddr(address_).port(port_).multithreaded().run();
 }
 } // namespace lacaille

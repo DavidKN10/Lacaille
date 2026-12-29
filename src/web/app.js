@@ -1,5 +1,30 @@
 const serverIp = window.location.hostname;
-console.log(serverIp);
+
+function fetchAndDisplayFiles() {
+  fetch(`http://${serverIp}:3000/files`)
+    .then((response) => response.json())
+    .then((files) => {
+      const fileList = document.getElementById("file-list");
+      fileList.innerHTML = "";
+
+      files.forEach((file) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${file.name}</td> 
+          <td>${file.date}</td> 
+          <td>${file.type}</td> 
+          <td>${file.size}</td> `;
+
+        fileList.appendChild(row);
+      });
+    })
+    .catch((error) => {
+      console.error("Error fetching file list.", error);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", fetchAndDisplayFiles);
 
 document.getElementById("upload-button").addEventListener("click", () => {
   const input = document.createElement("input");
@@ -32,4 +57,6 @@ document.getElementById("upload-button").addEventListener("click", () => {
     }
     document.body.removeChild(input);
   });
+
+  fetchAndDisplayFiles();
 });
