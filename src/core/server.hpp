@@ -12,6 +12,7 @@
 #include <nlohmann/json.hpp>
 
 // Lacaille headers
+#include <filesystem/file.hpp>
 #include <core/types.hpp>
 
 using nlohmann::json;
@@ -19,8 +20,6 @@ using nlohmann::json;
 namespace lacaille {
 class Server {
 private:
-    json sendData_{};
-    json receiveData_{};
     std::mutex mtx_{};
     std::string address_{};
     i16 port_{};

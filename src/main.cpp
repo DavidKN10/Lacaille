@@ -9,6 +9,8 @@
 #include <network/ipAddress.hpp>
 
 int main() {
+    lacaille::createStorageDirectory(); 
+
     std::string ip = getLocalIp();
     std::println("Detected LAN IP: {}", ip);
     lacaille::Server server(ip, 3000);

@@ -11,6 +11,7 @@ find_package(nlohmann_json CONFIG REQUIRED)
 set(SOURCE_FILES
     "src/main.cpp"
     "src/core/server.cpp"
+    "src/filesystem/file.cpp"
     "src/network/ipAddress.cpp"
 )
 
