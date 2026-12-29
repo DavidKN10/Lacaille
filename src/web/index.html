@@ -1,6 +1,33 @@
 <!DOCTYPE html>
-<html>
-  <body>
-    <p>Hello world!</p>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--<link rel="stylesheet" href="/static/style.css"> -->
+  <link rel="stylesheet" href="style.css">
+  <title>Lacaille</title>
+</head>
+<body>
+  <main>
+    <h1>Lacaille</h1>
+
+    <button type="button" id="upload-button" class="upload-button">Upload file</button>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">File name</th>
+            <th scope="col">Date added</th>
+            <th scope="col">File type</th>
+            <th scope="col">Size</th>
+          </tr>
+        </thead>
+        <tbody id="file-list">
+          <!-- File rows go here -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
 </html>

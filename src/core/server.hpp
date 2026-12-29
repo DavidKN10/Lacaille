@@ -4,6 +4,9 @@
 #include <mutex>
 #include <print>
 
+#define CROW_STATIC_DIRECTORY "web/"
+#define CROW_STATIC_ENDPOINT "/static/<path>"
+
 // third party headers
 #include <crow.h>
 #include <nlohmann/json.hpp>
