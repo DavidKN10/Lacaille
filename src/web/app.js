@@ -6,6 +6,22 @@ let sortOrder = {
   size: "desc",
 }
 
+function getFileIcon(type) {
+  switch(type) {
+    case "pdf" : return `<i class="fa-regular fa-file-pdf" style="color: rgb(255, 255, 255);"></i>`;
+    case "jpg" : return `<i class="fa-regular fa-file-image" style="color: rgb(255, 255, 255);"></i>`;
+    case "png" : return `<i class="fa-regular fa-file-image" style="color: rgb(255, 255, 255);"></i>`;
+    case "jpeg" : return `<i class="fa-regular fa-file-image" style="color: rgb(255, 255, 255);"></i>`;
+    case "gif": return `<i class="fa-regular fa-file-image" style="color: rgb(255, 255, 255);"></i>`;
+    case "zip" : return `<i class="fa-regular fa-file-zipper" style="color: rgb(255, 255, 255);"></i>`;
+    case "folder" : return `<i class="fa-solid fa-folder" style="color: rgb(255, 255, 255);"></i>`;
+    case "txt" : return `<i class="fa-regular fa-file-lines" style="color: rgb(255, 255, 255);"></i>`;
+    case "mp4" : return `<i class="fa-regular fa-file-video" style="color: rgb(255, 255, 255);"></i>`;
+    case "mp3" : return `<i class="fa-solid fa-music" style="color: rgb(255, 255, 255);"></i>`;
+    default: return `<i class="fa-regular fa-file" style="color: rgb(255, 255, 255);"></i>`;
+  }
+}
+
 function renderFileList(files) {
   const fileList = document.getElementById("file-list");
   fileList.innerHTML = "";
@@ -13,7 +29,7 @@ function renderFileList(files) {
     const row = document.createElement("tr");
 
     row.innerHTML = `
-      <td>${file.name}</td>
+      <td>${getFileIcon(file.type)} ${file.name}</td>
       <td>${file.date}</td>
       <td>${file.type}</td>
       <td>${file.size}</td>

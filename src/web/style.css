@@ -116,3 +116,9 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
+.file-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
