@@ -1,30 +1,69 @@
 const serverIp = window.location.hostname;
+let files = [];
+let sortOrder = {
+  name: "desc",
+  date: "desc",
+  size: "desc",
+}
+
+function renderFileList(files) {
+  const fileList = document.getElementById("file-list");
+  fileList.innerHTML = "";
+  files.forEach((file) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${file.name}</td>
+      <td>${file.date}</td>
+      <td>${file.type}</td>
+      <td>${file.size}</td>
+    `
+    fileList.appendChild(row);
+  });
+}
+
+function sortFiles(criteria) {
+  sortOrder[criteria] = sortOrder[criteria] === "asc" ? "desc": "asc";
+
+  files.sort((a, b) => {
+    let comparison = 0;
+
+    if (criteria === "name") {
+      comparison = a.name.localeCompare(b.name);
+    } else if (criteria === "date") {
+      comparison = new Date(a.date) - new Date(b.date);
+    } else if (criteria === "size") {
+      comparison = a.size - b.size;
+    }
+
+    // reverse comparison if descending
+    return sortOrder[criteria] === "desc" ? -comparison : comparison;
+  });
+  renderFileList(files);
+}
 
 function fetchAndDisplayFiles() {
   fetch(`http://${serverIp}:3000/files`)
     .then((response) => response.json())
-    .then((files) => {
-      const fileList = document.getElementById("file-list");
-      fileList.innerHTML = "";
-
-      files.forEach((file) => {
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
-          <td>${file.name}</td> 
-          <td>${file.date}</td> 
-          <td>${file.type}</td> 
-          <td>${file.size}</td> `;
-
-        fileList.appendChild(row);
-      });
+    .then((fetchedFiles) => {
+      files = fetchedFiles;
+      renderFileList(files);
     })
     .catch((error) => {
       console.error("Error fetching file list.", error);
     });
 }
 
-document.addEventListener("DOMContentLoaded", fetchAndDisplayFiles);
+document.addEventListener("DOMContentLoaded", () => {
+  fetchAndDisplayFiles();
+
+  document.querySelectorAll(".sort-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const sortCriteria = button.getAttribute("data-sort");
+      sortFiles(sortCriteria);
+    });
+  });
+});
 
 document.getElementById("upload-button").addEventListener("click", () => {
   const input = document.createElement("input");
@@ -47,6 +86,7 @@ document.getElementById("upload-button").addEventListener("click", () => {
         .then((response) => {
           if (response.ok) {
             console.log("File uploaded successfully");
+            fetchAndDisplayFiles();
           } else {
             console.error("Failed to upload file");
           }
@@ -57,6 +97,4 @@ document.getElementById("upload-button").addEventListener("click", () => {
     }
     document.body.removeChild(input);
   });
-
-  fetchAndDisplayFiles();
 });
