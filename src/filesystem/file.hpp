@@ -4,6 +4,7 @@
 #include <chrono>
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <print>
 #include <string>
 #include <vector>
@@ -33,6 +34,8 @@ inline void to_json(json& j, const File& f) {
 void createStorageDirectory();
 
 void saveToStorage(const std::string& filename, const std::string& file);
+
+void deleteFromStorage(const std::string& path, const std::string& fileType);
 
 std::vector<File> getDirectory(const std::string& path);
 

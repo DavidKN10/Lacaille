@@ -25,16 +25,25 @@ function getFileIcon(type) {
 function renderFileList(files) {
   const fileList = document.getElementById("file-list");
   fileList.innerHTML = "";
-  files.forEach((file) => {
+  files.forEach((file, index) => {
     const row = document.createElement("tr");
 
     row.innerHTML = `
+      <td><input type="checkbox" class="file-checkbox" data-index="${index}"/></td>
       <td>${getFileIcon(file.type)} ${file.name}</td>
       <td>${file.date}</td>
       <td>${file.type}</td>
       <td>${file.size}</td>
-    `
+    `;
     fileList.appendChild(row);
+  });
+
+  // event listener for "Select All"
+  document.getElementById("select-all").addEventListener("change", (event) => {
+    const isChecked = event.target.checked;
+    document.querySelectorAll(".file-checkbox").forEach((checkbox) => {
+      checkbox.checked = isChecked;
+    });
   });
 }
 
@@ -70,6 +79,44 @@ function fetchAndDisplayFiles() {
     });
 }
 
+function deleteSelectedFiles() {
+  const selectedIndexes = Array.from(
+    document.querySelectorAll(".file-checkbox:checked")
+  ).map((checkbox) => parseInt(checkbox.getAttribute("data-index")));
+
+  const selectedFiles = selectedIndexes.map((index) => files[index]);
+
+  if (selectedFiles.length === 0) {
+    alert("No files selected for deletion.");
+    return;
+  }
+
+  const confirmation = confirm(
+    `Are you sure you want to delete ${selectedFiles.length} file(s)?`
+  );
+  if (!confirmation) {
+    return;
+  }
+
+  selectedFiles.forEach((file) => {
+  fetch(`http://${serverIp}:3000/delete?filename=${encodeURIComponent(file.name)}&type=${encodeURIComponent(file.type)}`, {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (response.ok) {
+          console.log(`File ${file.name} delete successfully.`);
+        } else {
+          console.error(`Failed to delete file ${file.name}`);
+        }
+      })
+      .catch((error) => {
+        console.error(`Error deleting file ${file.name}: `, error);
+      });
+  });
+
+  fetchAndDisplayFiles();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   fetchAndDisplayFiles();
 
@@ -80,6 +127,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+document.getElementById("delete-selected-button").addEventListener("click", deleteSelectedFiles);
 
 document.getElementById("upload-button").addEventListener("click", () => {
   const input = document.createElement("input");
