@@ -26,13 +26,21 @@ void Server::start() {
         auto fileType = req.url_params.get("type");
 
         if (!fileName || !fileType) {
-            return crow::response(400, "Filename and type are required."); 
+            return crow::response(400, "Filename and type are required.");
         }
 
         std::string filepath = "storage/" + std::string(fileName);
-        deleteFromStorage(filepath, fileType);
+        i32 result = deleteFromStorage(filepath, fileType);
 
-        return crow::response(200, "File deleted successfully.");
+        if (result == std::to_underlying(ServerResult::SUCCESS)) {
+            return crow::response(200, "File deleted successfully.");
+        } else if (result == std::to_underlying(ServerResult::ERR_DELETE_FILE)) {
+            return crow::response(400, "Failed to delete file.");
+        } else if (result == std::to_underlying(ServerResult::ERR_DELETE_FOLDER)) {
+            return crow::response(400, "Failed to delete folder.");
+        } else if (result == std::to_underlying(ServerResult::ERR_FILESYSTEM)) {
+            return crow::response(400, "Failed to delete due to filesystem error.");
+        }
     });
 
     CROW_ROUTE(app_, "/files")([]() {

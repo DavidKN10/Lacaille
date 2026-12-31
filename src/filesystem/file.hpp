@@ -31,11 +31,11 @@ inline void to_json(json& j, const File& f) {
     j = json{{"name", f.name}, {"type", f.type}, {"date", f.date}, {"path", f.path}, {"size", f.size}};
 }
 
-void createStorageDirectory();
+i32 createStorageDirectory();
 
 void saveToStorage(const std::string& filename, const std::string& file);
 
-void deleteFromStorage(const std::string& path, const std::string& fileType);
+i32 deleteFromStorage(const std::string& path, const std::string& fileType);
 
 std::vector<File> getDirectory(const std::string& path);
 

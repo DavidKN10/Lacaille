@@ -1,11 +1,13 @@
 #include <filesystem/file.hpp>
 
 namespace lacaille {
-void createStorageDirectory() {
+i32 createStorageDirectory() {
     if (fs::create_directory("storage")) {
         std::println("Directory storage created.");
+        return std::to_underlying(ServerResult::SUCCESS);
     } else {
         std::println("Directory storeage already exists or could not be created.");
+        return std::to_underlying(ServerResult::ERR_STORAGE_DIR);
     }
 }
 
@@ -15,23 +17,28 @@ void saveToStorage(const std::string& filename, const std::string& file) {
     out.close();
 }
 
-void deleteFromStorage(const std::string& path, const std::string& fileType) {
+i32 deleteFromStorage(const std::string& path, const std::string& fileType) {
     try {
         if (fileType == "folder") {
             if (std::filesystem::remove_all(path)) {
                 std::println("Folder deleted successfully.");
+                return std::to_underlying(ServerResult::SUCCESS);
             } else {
                 std::println("Folder did not exist.");
+                return std::to_underlying(ServerResult::ERR_DELETE_FOLDER);
             }
         } else {
             if (std::filesystem::remove(path)) {
                 std::println("File deleted successfully.");
+                return std::to_underlying(ServerResult::SUCCESS);
             } else {
                 std::println("File did not exist.");
+                return std::to_underlying(ServerResult::ERR_DELETE_FILE);
             }
         }
     } catch (const std::filesystem::filesystem_error& err) {
         std::println("Error: {}", err.what());
+        return std::to_underlying(ServerResult::ERR_FILESYSTEM);
     }
 }
 
